@@ -1,0 +1,30 @@
+﻿<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchForm = document.querySelector('form');
+        const searchInput = document.querySelector('input[asp-for="Query"]');
+
+        // Auto-submit on enter
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchForm.submit();
+            }
+        });
+
+        // Ctrl+K shortcut
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+        });
+
+        // Clear on escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (searchInput.value) {
+                    searchInput.value = '';
+                }
+            }
+        });
+    });
+</script>
